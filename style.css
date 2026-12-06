@@ -1,0 +1,643 @@
+/* ===========================
+   DUNGEON ESCAPE - CSS STYLES
+   =========================== */
+
+/* Root variables for colors */
+:root {
+    --stone-bg: #14110f;
+    --wall: #2b2420;
+    --floor: #4a3d33;
+    --ember: #ff9d2e;
+    --text: #f1e3c4;
+    --moss: #6fbf73;
+    --red: #d9503f;
+    --button-blue: #3b82f6;
+    --button-blue-dark: #2563eb;
+}
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: var(--stone-bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-family: 'Cinzel', Georgia, serif;
+    color: var(--button-blue);
+}
+
+h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Screen management - only one screen visible at a time */
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    animation: fadeIn 0.5s ease-out, slideUp 0.5s ease-out;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Container for centering content */
+.container {
+    max-width: 800px;
+    width: 100%;
+    padding: 2rem;
+    background: rgba(43, 36, 32, 0.6);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* ===========================
+   HOME SCREEN
+   =========================== */
+
+.game-title {
+    text-align: center;
+    text-shadow: 0 0 20px var(--button-blue), 0 0 40px var(--button-blue);
+    animation: float 3s ease-in-out infinite, glow 2s ease-in-out infinite;
+}
+
+.tagline {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+/* ===========================
+   BUTTONS
+   =========================== */
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+.btn-main {
+    background: linear-gradient(135deg, var(--button-blue), var(--button-blue-dark));
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    min-width: 200px;
+}
+
+.btn-main:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+}
+
+.btn-main:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.btn-icon {
+    background: rgba(59, 130, 246, 0.2);
+    color: var(--text);
+    border: 1px solid var(--button-blue);
+    padding: 0.4rem 0.6rem;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+    background: rgba(59, 130, 246, 0.4);
+    transform: scale(1.1);
+}
+
+.btn-icon:active {
+    transform: scale(0.95);
+}
+
+/* ===========================
+   HOW TO PLAY SCREEN
+   =========================== */
+
+.guide-section {
+    margin-bottom: 1.5rem;
+}
+
+.guide-section p {
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+}
+
+.items-table tr {
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.items-table td {
+    padding: 0.7rem;
+    vertical-align: middle;
+}
+
+.item-icon {
+    font-size: 1.8rem;
+    text-align: center;
+    width: 60px;
+}
+
+/* ===========================
+   AWARDS SCREEN
+   =========================== */
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+}
+
+.awards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.award-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.2rem;
+    background: rgba(74, 61, 51, 0.5);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.award-item:hover {
+    transform: translateX(10px);
+    border-color: var(--button-blue);
+}
+
+.award-icon {
+    font-size: 2.5rem;
+    min-width: 50px;
+    text-align: center;
+}
+
+.award-item.locked .award-icon {
+    filter: grayscale(100%) brightness(0.5);
+}
+
+.award-info h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.award-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ===========================
+   GAME SCREEN
+   =========================== */
+
+#game.active {
+    display: block;
+    padding: 1rem;
+}
+
+/* Top bar */
+.game-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    background: rgba(43, 36, 32, 0.9);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.info-left, .info-center, .info-right {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.info-right {
+    gap: 0.5rem;
+}
+
+#levelDisplay, #scoreDisplay {
+    font-weight: bold;
+    color: var(--button-blue);
+}
+
+#livesDisplay {
+    font-size: 1.3rem;
+}
+
+#itemsDisplay {
+    font-size: 1.1rem;
+}
+
+/* Energy bar */
+.energy-bar-container {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto 0.5rem;
+    background: rgba(43, 36, 32, 0.9);
+    border-radius: 8px;
+    padding: 0.3rem;
+}
+
+.energy-bar {
+    height: 30px;
+    background: linear-gradient(to right, var(--red), var(--ember), var(--moss));
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: var(--stone-bg);
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+.energy-bar.low {
+    animation: pulse 0.5s ease-in-out infinite;
+}
+
+#energyText {
+    position: absolute;
+    color: var(--stone-bg);
+    font-weight: bold;
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+/* Game board */
+.board-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    grid-template-rows: repeat(11, 1fr);
+    gap: 2px;
+    background: var(--stone-bg);
+    padding: 4px;
+    border-radius: 8px;
+    width: 92vw;
+    max-width: 520px;
+    aspect-ratio: 1;
+}
+
+.cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(min(92vw, 520px) / 14);
+    border-radius: 2px;
+    transition: background-color 0.2s ease;
+}
+
+.cell.wall {
+    background-color: var(--wall);
+}
+
+.cell.floor {
+    background-color: var(--floor);
+}
+
+.cell.hidden {
+    background-color: var(--stone-bg);
+}
+
+.cell.visited {
+    background-color: var(--floor);
+    opacity: 0.35;
+}
+
+/* Animated entities */
+.cell .wizard, .cell .monster {
+    animation: bob 1s ease-in-out infinite;
+}
+
+.cell .exit {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.board.shake {
+    animation: shake 0.4s ease-in-out;
+}
+
+/* Message line */
+.message {
+    text-align: center;
+    font-size: 1.1rem;
+    padding: 0.8rem;
+    background: rgba(43, 36, 32, 0.8);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    min-height: 2.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: messagePop 0.3s ease-out;
+}
+
+/* D-pad for mobile */
+.dpad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.dpad-row {
+    display: flex;
+    gap: 4rem;
+}
+
+.dpad-btn {
+    background: rgba(59, 130, 246, 0.3);
+    color: var(--text);
+    border: 2px solid var(--button-blue);
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dpad-btn:hover {
+    background: rgba(59, 130, 246, 0.5);
+    transform: scale(1.1);
+}
+
+.dpad-btn:active {
+    background: rgba(59, 130, 246, 0.7);
+    transform: scale(0.95);
+}
+
+/* ===========================
+   RESULT SCREEN
+   =========================== */
+
+.badge-display {
+    text-align: center;
+    font-size: 5rem;
+    margin: 1rem 0;
+    animation: badgeSpin 0.6s ease-out;
+}
+
+.stars-display {
+    text-align: center;
+    font-size: 3rem;
+    margin: 1rem 0;
+}
+
+.star {
+    display: inline-block;
+    animation: starPop 0.5s ease-out;
+}
+
+.star:nth-child(2) {
+    animation-delay: 0.2s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+.star:nth-child(3) {
+    animation-delay: 0.4s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+.result-info {
+    text-align: center;
+    margin: 1.5rem 0;
+}
+
+.result-info p {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--button-blue);
+}
+
+.result-message {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 20px var(--button-blue), 0 0 40px var(--button-blue);
+    }
+    50% {
+        text-shadow: 0 0 30px var(--button-blue), 0 0 60px var(--button-blue), 0 0 80px var(--button-blue);
+    }
+}
+
+@keyframes bob {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(0.95);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px) rotate(-1deg);
+    }
+    75% {
+        transform: translateX(5px) rotate(1deg);
+    }
+}
+
+@keyframes messagePop {
+    0% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes badgeSpin {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotate(360deg);
+        opacity: 1;
+    }
+}
+
+@keyframes starPop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ===========================
+   REDUCED MOTION
+   =========================== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    .container {
+        padding: 1.5rem;
+    }
+
+    .game-topbar {
+        font-size: 0.9rem;
+    }
+
+    .btn-main {
+        font-size: 1rem;
+        padding: 0.8rem 2rem;
+        min-width: 180px;
+    }
+
+    .dpad-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+
+    .dpad-row {
+        gap: 3rem;
+    }
+}

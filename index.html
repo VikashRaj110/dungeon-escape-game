@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dungeon Escape Game</title>
+    
+    <!-- Google Font for headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- HOME SCREEN -->
+    <div id="home" class="screen active">
+        <div class="container">
+            <h1 class="game-title">Dungeon Escape</h1>
+            <p class="tagline">Navigate the darkness, collect the key, and escape alive</p>
+            <div class="button-group">
+                <button class="btn-main" onclick="startNewGame()">Start Game</button>
+                <button class="btn-main" onclick="show('howToPlay')">How to Play</button>
+                <button class="btn-main" onclick="show('awards')">My Awards</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOW TO PLAY SCREEN -->
+    <div id="howToPlay" class="screen">
+        <div class="container">
+            <h2>How to Play</h2>
+            
+            <div class="guide-section">
+                <h3>Goal</h3>
+                <p>You are a wizard trapped in a dark dungeon. Find the key 🗝️, then reach the exit door 🚪 before your energy or lives run out. Complete all 5 levels to escape!</p>
+            </div>
+
+            <div class="guide-section">
+                <h3>Controls</h3>
+                <p>Use <strong>Arrow Keys</strong> or <strong>W A S D</strong> to move. On mobile, use the on-screen D-pad buttons.</p>
+            </div>
+
+            <div class="guide-section">
+                <h3>Fog of Darkness</h3>
+                <p>You can only see a small circle around your torch. Already visited cells stay dimly visible. Everything else is hidden in darkness.</p>
+            </div>
+
+            <div class="guide-section">
+                <h3>Energy</h3>
+                <p>Every step costs 1 energy. When energy reaches 0, game over!</p>
+            </div>
+
+            <div class="guide-section">
+                <h3>Items & Obstacles</h3>
+                <table class="items-table">
+                    <tr>
+                        <td class="item-icon">🗝️</td>
+                        <td><strong>Key:</strong> Required to unlock the exit door</td>
+                    </tr>
+                    <tr>
+                        <td class="item-icon">⚡</td>
+                        <td><strong>Energy Orb:</strong> Restores +10 energy</td>
+                    </tr>
+                    <tr>
+                        <td class="item-icon">❤️</td>
+                        <td><strong>Heart:</strong> Restores +1 life (max 3)</td>
+                    </tr>
+                    <tr>
+                        <td class="item-icon">🛡️</td>
+                        <td><strong>Shield:</strong> Blocks next trap or monster hit</td>
+                    </tr>
+                    <tr>
+                        <td class="item-icon">🔦</td>
+                        <td><strong>Torch:</strong> Increases light radius for 12 steps</td>
+                    </tr>
+                    <tr>
+                        <td class="item-icon">🔥</td>
+                        <td><strong>Fire Trap:</strong> Costs 1 life when stepped on</td>
+                    </tr>
+                    <tr>
+                        <td class="item-icon">👹</td>
+                        <td><strong>Monster:</strong> Moves randomly. Costs 1 life on contact</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="guide-section">
+                <h3>Scoring & Awards</h3>
+                <p>Complete levels to earn points and badges. Score = level × 100 + remaining energy × 2 + remaining lives × 50.</p>
+                <p>Earn stars based on remaining energy: 40%+ = ⭐⭐⭐, 20%+ = ⭐⭐, otherwise ⭐</p>
+            </div>
+
+            <button class="btn-main" onclick="show('home')">Back</button>
+        </div>
+    </div>
+
+    <!-- MY AWARDS SCREEN -->
+    <div id="awards" class="screen">
+        <div class="container">
+            <h2>My Awards</h2>
+            <p class="subtitle">Complete levels to earn badges</p>
+            
+            <div class="awards-list" id="awardsList">
+                <!-- Badges will be populated by JavaScript -->
+            </div>
+
+            <button class="btn-main" onclick="show('home')">Back</button>
+        </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game" class="screen">
+        <!-- Top bar with game info -->
+        <div class="game-topbar">
+            <div class="info-left">
+                <span id="levelDisplay">Level 1</span>
+                <span id="scoreDisplay">Score: 0</span>
+            </div>
+            <div class="info-center">
+                <span id="livesDisplay"></span>
+            </div>
+            <div class="info-right">
+                <span id="itemsDisplay"></span>
+                <button class="btn-icon" id="muteBtn" onclick="toggleMute()" title="Toggle sound">🔊</button>
+                <button class="btn-icon" onclick="quitGame()" title="Quit">❌</button>
+            </div>
+        </div>
+
+        <!-- Energy bar -->
+        <div class="energy-bar-container">
+            <div class="energy-bar" id="energyBar">
+                <span id="energyText">45 / 45</span>
+            </div>
+        </div>
+
+        <!-- Game board (maze) -->
+        <div class="board-container">
+            <div class="board" id="board">
+                <!-- Grid cells will be generated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Message line -->
+        <div class="message" id="message">Use arrow keys or WASD to move</div>
+
+        <!-- On-screen D-pad for mobile -->
+        <div class="dpad">
+            <button class="dpad-btn" onclick="move(0, -1)">▲</button>
+            <div class="dpad-row">
+                <button class="dpad-btn" onclick="move(-1, 0)">◀</button>
+                <button class="dpad-btn" onclick="move(1, 0)">▶</button>
+            </div>
+            <button class="dpad-btn" onclick="move(0, 1)">▼</button>
+        </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="result" class="screen">
+        <div class="container">
+            <h2 id="resultTitle">Level Complete!</h2>
+            
+            <!-- Badge display -->
+            <div class="badge-display" id="badgeDisplay"></div>
+            
+            <!-- Stars display -->
+            <div class="stars-display" id="starsDisplay"></div>
+            
+            <!-- Score display -->
+            <div class="result-info">
+                <p id="resultScore">Score: 0</p>
+            </div>
+
+            <!-- Result message -->
+            <p class="result-message" id="resultMessage"></p>
+
+            <!-- Action buttons -->
+            <div class="button-group" id="resultButtons">
+                <!-- Buttons will be added by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to external JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
